@@ -61,15 +61,15 @@ Alternatively, set `DESKTOP_LYRIC_OVERLAY_KEY` (32 hex characters). Restart the 
 
 This project is not a fork of CloudLyrics and does not copy its source code; it only references the local `lastPlaying` playback-state format and key. The implementations differ:
 
-| Dimension&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | This project | CloudLyrics |
+| Dimension&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | This project | CloudLyrics |
 | --- | --- | --- |
-| Architecture | Rust engine + Swift/AppKit host, two processes over JSON lines | Swift 6 single process, SwiftUI/AppKit |
-| Players | NetEase macOS only | NetEase + KuGou |
-| Local reading | `.log` only; cross-checks the Accessibility Controls menu | `.log` + `.ldb`; reads `playingList`; MediaRemote/CoreAudio |
-| Lyrics | NetEase API; only the last track cached in memory | NetEase + LRCLIB; local KuGou KRC/LRC; disk cache |
-| UI | Desktop NSPanel overlay: lock, click-through, all Spaces | Menu-bar lyrics window: single/double line, translation |
-| Platform | Apple Silicon, macOS 13+ | Universal, macOS 14+ |
-| Key | Runtime config/env; Accessibility-only fallback | Static key in source |
+| Architecture&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Rust engine + Swift/AppKit host, two processes over JSON lines | Swift 6 single process, SwiftUI/AppKit |
+| Players&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | NetEase macOS only | NetEase + KuGou |
+| Local reading&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | `.log` only; cross-checks the Accessibility Controls menu | `.log` + `.ldb`; reads `playingList`; MediaRemote/CoreAudio |
+| Lyrics&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | NetEase API; only the last track cached in memory | NetEase + LRCLIB; local KuGou KRC/LRC; disk cache |
+| UI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Desktop NSPanel overlay: lock, click-through, all Spaces | Menu-bar lyrics window: single/double line, translation |
+| Platform&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Apple Silicon, macOS 13+ | Universal, macOS 14+ |
+| Key&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Runtime config/env; Accessibility-only fallback | Static key in source |
 
 Reference project: <https://github.com/hellomyonly55/CloudLyrics-for-macOS>; full third-party notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 

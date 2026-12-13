@@ -61,15 +61,15 @@
 
 本プロジェクトは CloudLyrics の fork ではなく、ソースコードもコピーしていません。参照しているのはローカル再生状態 `lastPlaying` の形式とキーのみです。実装は次のように異なります：
 
-| 項目&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 本プロジェクト | CloudLyrics |
+| 項目&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 本プロジェクト | CloudLyrics |
 | --- | --- | --- |
-| アーキテクチャ | Rust エンジン + Swift/AppKit ホスト、JSON 行で通信する 2 プロセス | Swift 6 単一プロセス、SwiftUI/AppKit |
-| 対応プレイヤー | 网易云 macOS のみ | 网易云 + 酷狗 |
-| ローカル読み取り | `.log` のみ。アクセシビリティの「コントロール」メニューで照合 | `.log` + `.ldb`。`playingList` を読み、MediaRemote/CoreAudio も使用 |
-| 歌詞 | 网易云 API。直近 1 曲のみメモリにキャッシュ | 网易云 + LRCLIB。酷狗のローカル KRC/LRC。ディスクキャッシュ |
-| UI | デスクトップ NSPanel オーバーレイ。ロック・クリック透過・すべての Space | メニューバーの歌詞ウィンドウ。1/2 行、翻訳 |
-| プラットフォーム | Apple Silicon、macOS 13+ | Universal、macOS 14+ |
-| キー | 実行時 config/env。未設定時はアクセシビリティのみ | ソース内の静的キー |
+| アーキテクチャ&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Rust エンジン + Swift/AppKit ホスト、JSON 行で通信する 2 プロセス | Swift 6 単一プロセス、SwiftUI/AppKit |
+| 対応プレイヤー&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 网易云 macOS のみ | 网易云 + 酷狗 |
+| ローカル読み取り&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | `.log` のみ。アクセシビリティの「コントロール」メニューで照合 | `.log` + `.ldb`。`playingList` を読み、MediaRemote/CoreAudio も使用 |
+| 歌詞&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 网易云 API。直近 1 曲のみメモリにキャッシュ | 网易云 + LRCLIB。酷狗のローカル KRC/LRC。ディスクキャッシュ |
+| UI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | デスクトップ NSPanel オーバーレイ。ロック・クリック透過・すべての Space | メニューバーの歌詞ウィンドウ。1/2 行、翻訳 |
+| プラットフォーム&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Apple Silicon、macOS 13+ | Universal、macOS 14+ |
+| キー&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 実行時 config/env。未設定時はアクセシビリティのみ | ソース内の静的キー |
 
 参考プロジェクト：<https://github.com/hellomyonly55/CloudLyrics-for-macOS>。第三者表記の全文：[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
