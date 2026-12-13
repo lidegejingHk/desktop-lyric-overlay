@@ -33,7 +33,8 @@ Check: `shasum -a 256 DesktopLyricOverlay-*.zip` should match the value shown on
 
 ## Safety & disclaimer
 
-- Reads the client's local playback state only; no sign-in, no account cookies, no injection, no blind clicks into the player window, no bypassing VIP/DRM; lyrics are cached in memory only.
+- Reads the client's local playback state (file read-only, parsed in memory); playback control runs through the client's Controls menu only when the user clicks it; no sign-in, no account cookies, no injection, no blind clicks into the player window, no bypassing VIP/DRM; lyrics are cached in memory only.
+- Playback state is not written to disk; lyric requests send only the track ID to music.163.com; the daily update check requests only the appcast; no accounts, cookies, or telemetry.
 - This is an independent, source-available third-party tool with no affiliation to any music platform; free, non-commercial, ad-free, and no in-app purchases.
 - The app is provided as is, without warranties of any kind (see the PolyForm Noncommercial License 1.0.0).
 - The source code is for learning and reference; do not use it to bypass payments/DRM, scrape at scale, infringe copyright, or violate third-party terms. Using it is subject to your agreement with the music client you use.
