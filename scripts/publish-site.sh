@@ -44,9 +44,17 @@ grep -q "https://$project.pages.dev/downloads/" appcast.xml || {
   exit 1
 }
 
+for f in site/robots.txt site/sitemap.xml site/llms.txt; do
+  [[ -f "$f" ]] || { print -u2 "missing $f"; exit 1; }
+done
+grep -q "Sitemap: https://$project.pages.dev/sitemap.xml" site/robots.txt || {
+  print -u2 "robots.txt sitemap URL mismatch"
+  exit 1
+}
+
 staging="$(mktemp -d "${TMPDIR:-/tmp}/lyric-overlay-site.XXXXXX")"
 trap 'rm -rf "$staging"' EXIT
-cp -R site/index.html site/config.json site/assets site/downloads "$staging"/
+cp -R site/index.html site/config.json site/assets site/downloads site/robots.txt site/sitemap.xml site/llms.txt "$staging"/
 cp appcast.xml "$staging"/
 rm -f "$staging/downloads/.gitkeep"
 
