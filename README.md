@@ -61,40 +61,15 @@
 
 本项目不是 CloudLyrics 的 fork，也没有复制其源码；只参考了本地播放状态 `lastPlaying` 的格式和密钥。两者实现方式不同：
 
-**架构**
-
-- 本项目：Rust 引擎 + Swift/AppKit 宿主，双进程 JSON 行协议
-- CloudLyrics：Swift 6 单进程，SwiftUI/AppKit
-
-**支持播放器**
-
-- 本项目：仅网易云 macOS
-- CloudLyrics：网易云 + 酷狗
-
-**本地读取**
-
-- 本项目：只读 `.log`，用辅助功能「控制」菜单交叉验证
-- CloudLyrics：`.log` + `.ldb`，读取 `playingList`，使用 MediaRemote/CoreAudio
-
-**歌词**
-
-- 本项目：网易云接口，只缓存最后一首在内存
-- CloudLyrics：网易云 + LRCLIB，酷狗本地 KRC/LRC，磁盘缓存
-
-**界面**
-
-- 本项目：桌面 NSPanel 浮层：可锁定、点击穿透、所有 Space
-- CloudLyrics：菜单栏歌词窗口：单/双行、翻译
-
-**平台**
-
-- 本项目：Apple Silicon，macOS 13+
-- CloudLyrics：Universal，macOS 14+
-
-**密钥**
-
-- 本项目：运行时 config/env，缺失时仅辅助功能
-- CloudLyrics：源码中的静态 key
+| 维度&nbsp;&nbsp;&nbsp;&nbsp; | 对比（本项目 vs CloudLyrics） |
+| --- | --- |
+| 架构&nbsp;&nbsp;&nbsp;&nbsp; | **本项目**：Rust 引擎 + Swift/AppKit 宿主，双进程 JSON 行协议<br>**CloudLyrics**：Swift 6 单进程，SwiftUI/AppKit |
+| 支持播放器&nbsp;&nbsp;&nbsp;&nbsp; | **本项目**：仅网易云 macOS<br>**CloudLyrics**：网易云 + 酷狗 |
+| 本地读取&nbsp;&nbsp;&nbsp;&nbsp; | **本项目**：只读 `.log`，用辅助功能「控制」菜单交叉验证<br>**CloudLyrics**：`.log` + `.ldb`，读取 `playingList`，使用 MediaRemote/CoreAudio |
+| 歌词&nbsp;&nbsp;&nbsp;&nbsp; | **本项目**：网易云接口，只缓存最后一首在内存<br>**CloudLyrics**：网易云 + LRCLIB，酷狗本地 KRC/LRC，磁盘缓存 |
+| 界面&nbsp;&nbsp;&nbsp;&nbsp; | **本项目**：桌面 NSPanel 浮层：可锁定、点击穿透、所有 Space<br>**CloudLyrics**：菜单栏歌词窗口：单/双行、翻译 |
+| 平台&nbsp;&nbsp;&nbsp;&nbsp; | **本项目**：Apple Silicon，macOS 13+<br>**CloudLyrics**：Universal，macOS 14+ |
+| 密钥&nbsp;&nbsp;&nbsp;&nbsp; | **本项目**：运行时 config/env，缺失时仅辅助功能<br>**CloudLyrics**：源码中的静态 key |
 
 参考项目：<https://github.com/hellomyonly55/CloudLyrics-for-macOS>；完整第三方声明见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 

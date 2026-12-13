@@ -61,40 +61,15 @@
 
 本プロジェクトは CloudLyrics の fork ではなく、ソースコードもコピーしていません。参照しているのはローカル再生状態 `lastPlaying` の形式とキーのみです。実装は次のように異なります：
 
-**アーキテクチャ**
-
-- 本プロジェクト：Rust エンジン + Swift/AppKit ホスト、JSON 行で通信する 2 プロセス
-- CloudLyrics：Swift 6 単一プロセス、SwiftUI/AppKit
-
-**対応プレイヤー**
-
-- 本プロジェクト：网易云 macOS のみ
-- CloudLyrics：网易云 + 酷狗
-
-**ローカル読み取り**
-
-- 本プロジェクト：`.log` のみ。アクセシビリティの「コントロール」メニューで照合
-- CloudLyrics：`.log` + `.ldb`。`playingList` を読み、MediaRemote/CoreAudio も使用
-
-**歌詞**
-
-- 本プロジェクト：网易云 API。直近 1 曲のみメモリにキャッシュ
-- CloudLyrics：网易云 + LRCLIB。酷狗のローカル KRC/LRC。ディスクキャッシュ
-
-**UI**
-
-- 本プロジェクト：デスクトップ NSPanel オーバーレイ。ロック・クリック透過・すべての Space
-- CloudLyrics：メニューバーの歌詞ウィンドウ。1/2 行、翻訳
-
-**プラットフォーム**
-
-- 本プロジェクト：Apple Silicon、macOS 13+
-- CloudLyrics：Universal、macOS 14+
-
-**キー**
-
-- 本プロジェクト：実行時 config/env。未設定時はアクセシビリティのみ
-- CloudLyrics：ソース内の静的キー
+| 項目&nbsp;&nbsp;&nbsp;&nbsp; | 比較（本プロジェクト vs CloudLyrics） |
+| --- | --- |
+| アーキテクチャ&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：Rust エンジン + Swift/AppKit ホスト、JSON 行で通信する 2 プロセス<br>**CloudLyrics**：Swift 6 単一プロセス、SwiftUI/AppKit |
+| 対応プレイヤー&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：网易云 macOS のみ<br>**CloudLyrics**：网易云 + 酷狗 |
+| ローカル読み取り&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：`.log` のみ。アクセシビリティの「コントロール」メニューで照合<br>**CloudLyrics**：`.log` + `.ldb`。`playingList` を読み、MediaRemote/CoreAudio も使用 |
+| 歌詞&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：网易云 API。直近 1 曲のみメモリにキャッシュ<br>**CloudLyrics**：网易云 + LRCLIB。酷狗のローカル KRC/LRC。ディスクキャッシュ |
+| UI&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：デスクトップ NSPanel オーバーレイ。ロック・クリック透過・すべての Space<br>**CloudLyrics**：メニューバーの歌詞ウィンドウ。1/2 行、翻訳 |
+| プラットフォーム&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：Apple Silicon、macOS 13+<br>**CloudLyrics**：Universal、macOS 14+ |
+| キー&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：実行時 config/env。未設定時はアクセシビリティのみ<br>**CloudLyrics**：ソース内の静的キー |
 
 参考プロジェクト：<https://github.com/hellomyonly55/CloudLyrics-for-macOS>。第三者表記の全文：[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
