@@ -61,7 +61,7 @@ Alternatively, set `DESKTOP_LYRIC_OVERLAY_KEY` (32 hex characters). Restart the 
 
 This project is not a fork of CloudLyrics and does not copy its source code; it only references the local `lastPlaying` playback-state format and key. The implementations differ:
 
-| Dimension | This project | CloudLyrics |
+| Dimension&nbsp;&nbsp;&nbsp;&nbsp; | This project | CloudLyrics |
 | --- | --- | --- |
 | Architecture | Rust engine + Swift/AppKit host, two processes over JSON lines | Swift 6 single process, SwiftUI/AppKit |
 | Players | NetEase macOS only | NetEase + KuGou |
