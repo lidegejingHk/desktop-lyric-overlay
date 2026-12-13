@@ -57,6 +57,22 @@
 - 키가 없거나 `"localReader": false` / `DESKTOP_LYRIC_OVERLAY_DISABLE_LOCAL_READER=1`인 경우 로컬 캐시를 읽지 않고 손쉬운 사용만으로 동작합니다. 가사 기능은 사용할 수 없습니다.
 - PolyForm Noncommercial 1.0.0입니다. 재배포 전에 직접 법률/컴플라이언스 검토를 완료하세요. 이 저장소는 법률 자문을 제공하지 않습니다.
 
+## CloudLyrics와의 차이
+
+이 프로젝트는 CloudLyrics의 fork가 아니며 소스 코드를 복사하지 않았습니다. 참고한 것은 로컬 재생 상태 `lastPlaying`의 형식과 키뿐입니다. 구현 방식은 다음과 같이 다릅니다:
+
+| 항목 | 이 프로젝트 | CloudLyrics |
+| --- | --- | --- |
+| 아키텍처 | Rust 엔진 + Swift/AppKit 호스트, JSON 라인으로 통신하는 2개 프로세스 | Swift 6 단일 프로세스, SwiftUI/AppKit |
+| 지원 플레이어 | 网易云 macOS만 | 网易云 + 酷狗 |
+| 로컬 읽기 | `.log`만 읽고 손쉬운 사용 '제어' 메뉴로 교차 확인 | `.log` + `.ldb`, `playingList` 읽기, MediaRemote/CoreAudio 사용 |
+| 가사 | 网易云 API, 마지막 1곡만 메모리 캐시 | 网易云 + LRCLIB, 酷狗 로컬 KRC/LRC, 디스크 캐시 |
+| UI | 데스크톱 NSPanel 오버레이: 잠금, 클릭 통과, 모든 Space | 메뉴 막대 가사 창: 1/2줄, 번역 |
+| 플랫폼 | Apple Silicon, macOS 13+ | Universal, macOS 14+ |
+| 키 | 실행 시 config/env, 없으면 손쉬운 사용만 | 소스의 정적 키 |
+
+참고 프로젝트: <https://github.com/hellomyonly55/CloudLyrics-for-macOS>; 전체 제3자 고지: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## 개발
 
 Rust가 로컬 파일을 읽기 전용으로 읽고 메모리에서 파싱하며, Swift/AppKit이 오버레이를 렌더링합니다.

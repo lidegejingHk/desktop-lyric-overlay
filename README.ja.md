@@ -57,6 +57,22 @@
 - キーがない場合、または `"localReader": false` / `DESKTOP_LYRIC_OVERLAY_DISABLE_LOCAL_READER=1` の場合は、ローカルキャッシュを読まず、アクセシビリティのみで動作します。歌詞機能は利用できません。
 - PolyForm Noncommercial 1.0.0 です。再配布前にご自身で法務・コンプライアンス確認を行ってください。本リポジトリは法的助言を提供しません。
 
+## CloudLyrics との違い
+
+本プロジェクトは CloudLyrics の fork ではなく、ソースコードもコピーしていません。参照しているのはローカル再生状態 `lastPlaying` の形式とキーのみです。実装は次のように異なります：
+
+| 項目 | 本プロジェクト | CloudLyrics |
+| --- | --- | --- |
+| アーキテクチャ | Rust エンジン + Swift/AppKit ホスト、JSON 行で通信する 2 プロセス | Swift 6 単一プロセス、SwiftUI/AppKit |
+| 対応プレイヤー | 网易云 macOS のみ | 网易云 + 酷狗 |
+| ローカル読み取り | `.log` のみ。アクセシビリティの「コントロール」メニューで照合 | `.log` + `.ldb`。`playingList` を読み、MediaRemote/CoreAudio も使用 |
+| 歌詞 | 网易云 API。直近 1 曲のみメモリにキャッシュ | 网易云 + LRCLIB。酷狗のローカル KRC/LRC。ディスクキャッシュ |
+| UI | デスクトップ NSPanel オーバーレイ。ロック・クリック透過・すべての Space | メニューバーの歌詞ウィンドウ。1/2 行、翻訳 |
+| プラットフォーム | Apple Silicon、macOS 13+ | Universal、macOS 14+ |
+| キー | 実行時 config/env。未設定時はアクセシビリティのみ | ソース内の静的キー |
+
+参考プロジェクト：<https://github.com/hellomyonly55/CloudLyrics-for-macOS>。第三者表記の全文：[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
+
 ## 開発
 
 Rust がローカルファイルを読み取り専用で読み、メモリ内で解析します。Swift/AppKit がオーバーレイを描画します。

@@ -57,6 +57,22 @@ Alternatively, set `DESKTOP_LYRIC_OVERLAY_KEY` (32 hex characters). Restart the 
 - Without a key, or with `"localReader": false` / `DESKTOP_LYRIC_OVERLAY_DISABLE_LOCAL_READER=1`, the app does not read the local cache and runs in Accessibility-only mode; lyrics are unavailable.
 - Licensed under PolyForm Noncommercial 1.0.0. Complete your own legal/compliance review before redistribution. This repository does not provide legal advice.
 
+## Differences from CloudLyrics
+
+This project is not a fork of CloudLyrics and does not copy its source code; it only references the local `lastPlaying` playback-state format and key. The implementations differ:
+
+| Dimension | This project | CloudLyrics |
+| --- | --- | --- |
+| Architecture | Rust engine + Swift/AppKit host, two processes over JSON lines | Swift 6 single process, SwiftUI/AppKit |
+| Players | NetEase macOS only | NetEase + KuGou |
+| Local reading | `.log` only; cross-checks the Accessibility Controls menu | `.log` + `.ldb`; reads `playingList`; MediaRemote/CoreAudio |
+| Lyrics | NetEase API; only the last track cached in memory | NetEase + LRCLIB; local KuGou KRC/LRC; disk cache |
+| UI | Desktop NSPanel overlay: lock, click-through, all Spaces | Menu-bar lyrics window: single/double line, translation |
+| Platform | Apple Silicon, macOS 13+ | Universal, macOS 14+ |
+| Key | Runtime config/env; Accessibility-only fallback | Static key in source |
+
+Reference project: <https://github.com/hellomyonly55/CloudLyrics-for-macOS>; full third-party notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
 ## Development
 
 Rust reads local files read-only and parses them in memory; Swift/AppKit renders the overlay.
