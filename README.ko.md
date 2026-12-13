@@ -61,15 +61,40 @@
 
 이 프로젝트는 CloudLyrics의 fork가 아니며 소스 코드를 복사하지 않았습니다. 참고한 것은 로컬 재생 상태 `lastPlaying`의 형식과 키뿐입니다. 구현 방식은 다음과 같이 다릅니다:
 
-| 항목&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 이 프로젝트 | CloudLyrics |
-| --- | --- | --- |
-| 아키텍처&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Rust 엔진 + Swift/AppKit 호스트, JSON 라인으로 통신하는 2개 프로세스 | Swift 6 단일 프로세스, SwiftUI/AppKit |
-| 지원 플레이어&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 网易云 macOS만 | 网易云 + 酷狗 |
-| 로컬 읽기&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | `.log`만 읽고 손쉬운 사용 '제어' 메뉴로 교차 확인 | `.log` + `.ldb`, `playingList` 읽기, MediaRemote/CoreAudio 사용 |
-| 가사&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 网易云 API, 마지막 1곡만 메모리 캐시 | 网易云 + LRCLIB, 酷狗 로컬 KRC/LRC, 디스크 캐시 |
-| UI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 데스크톱 NSPanel 오버레이: 잠금, 클릭 통과, 모든 Space | 메뉴 막대 가사 창: 1/2줄, 번역 |
-| 플랫폼&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Apple Silicon, macOS 13+ | Universal, macOS 14+ |
-| 키&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 실행 시 config/env, 없으면 손쉬운 사용만 | 소스의 정적 키 |
+**아키텍처**
+
+- 이 프로젝트: Rust 엔진 + Swift/AppKit 호스트, JSON 라인으로 통신하는 2개 프로세스
+- CloudLyrics: Swift 6 단일 프로세스, SwiftUI/AppKit
+
+**지원 플레이어**
+
+- 이 프로젝트: 网易云 macOS만
+- CloudLyrics: 网易云 + 酷狗
+
+**로컬 읽기**
+
+- 이 프로젝트: `.log`만 읽고 손쉬운 사용 '제어' 메뉴로 교차 확인
+- CloudLyrics: `.log` + `.ldb`, `playingList` 읽기, MediaRemote/CoreAudio 사용
+
+**가사**
+
+- 이 프로젝트: 网易云 API, 마지막 1곡만 메모리 캐시
+- CloudLyrics: 网易云 + LRCLIB, 酷狗 로컬 KRC/LRC, 디스크 캐시
+
+**UI**
+
+- 이 프로젝트: 데스크톱 NSPanel 오버레이: 잠금, 클릭 통과, 모든 Space
+- CloudLyrics: 메뉴 막대 가사 창: 1/2줄, 번역
+
+**플랫폼**
+
+- 이 프로젝트: Apple Silicon, macOS 13+
+- CloudLyrics: Universal, macOS 14+
+
+**키**
+
+- 이 프로젝트: 실행 시 config/env, 없으면 손쉬운 사용만
+- CloudLyrics: 소스의 정적 키
 
 참고 프로젝트: <https://github.com/hellomyonly55/CloudLyrics-for-macOS>; 전체 제3자 고지: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
