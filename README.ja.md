@@ -1,0 +1,52 @@
+<div align="center">
+
+# 桌面歌词浮层（Desktop Lyric Overlay）
+
+再生中の歌詞 1 行をデスクトップに固定する macOS メニューバーユーティリティ。ドラッグ・ロック・クリック透過に対応。
+
+[简体中文](README.md) · [English](README.en.md) · 日本語 · [한국어](README.ko.md)
+
+[![License: PolyForm NC](https://img.shields.io/badge/License-PolyForm%20NC-orange.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/macOS%2013%2B-Apple%20Silicon-lightgrey)
+[![Latest release](https://img.shields.io/github/v/release/lidegejingHk/desktop-lyric-overlay?label=release&display_name=tag)](https://github.com/lidegejingHk/desktop-lyric-overlay/releases/latest)
+
+</div>
+
+---
+
+## 対応環境
+
+現在は网易云音乐の macOS クライアントのみに対応しています。他の音楽クライアントは未対応です。Apple Silicon（arm64）と macOS 13 以上が必要です。
+
+## インストール
+
+1. [Releases](https://github.com/lidegejingHk/desktop-lyric-overlay/releases/latest) から最新の `DesktopLyricOverlay-*-macos-arm64.zip` をダウンロードし、解凍して「桌面歌词浮层.app」をアプリケーションへ。同じパッケージは[ダウンロードページ](https://desktop-lyric-overlay.pages.dev/)からも取得できます。
+2. 初回起動を macOS がブロックしたら、「システム設定 → プライバシーとセキュリティ」で「このまま開く」を選択。
+3. アクセシビリティ権限を求められたら、「システム設定 → プライバシーとセキュリティ → アクセシビリティ」で「桌面歌词浮层」を許可し、アプリを再起動。
+
+確認：`shasum -a 256 DesktopLyricOverlay-*.zip` の結果が[ダウンロードページ](https://desktop-lyric-overlay.pages.dev/)の表示と一致すること。
+
+## 更新と移行
+
+- メニューバーの「アップデートを確認…」から更新できます。アクセシビリティ許可は更新後も維持されます。
+- 0.5.x 以前（旧名称）は自動更新されません。旧 App を削除し、本バージョンをインストールしてからアクセシビリティを再許可してください。
+
+## 安全と免責
+
+- クライアントのローカル再生状態のみを読み取ります。ログイン・アカウント Cookie の読み取り、クライアントへの注入、プレイヤーウィンドウへの盲クリック、VIP/DRM の回避は行いません。歌詞はメモリ内のみにキャッシュします。
+- 本プロジェクトは独立したソース公開のサードパーティツールであり、いかなる音楽プラットフォームとも提携していません。無料・非商業・広告なし・アプリ内課金なしです。
+- アプリは現状のまま提供され、明示・黙示を問わずいかなる保証も行いません（PolyForm Noncommercial License 1.0.0 参照）。
+- ソースコードは学習・参考用です。支払い/DRM の回避、大規模スクレイピング、著作権侵害、第三者規約違反には使用しないでください。利用にはお使いの音楽クライアントの契約が適用されます。
+
+## 開発
+
+Rust の読み取り専用解析 + Swift/AppKit オーバーレイ。
+
+```bash
+cargo test && ./scripts/test-swift.sh
+./scripts/build-app.sh
+```
+
+## ライセンス
+
+[PolyForm Noncommercial 1.0.0](LICENSE)；商用利用には作者の書面による許可が必要です。サードパーティの表記は [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) を参照してください。

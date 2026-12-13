@@ -1,0 +1,52 @@
+<div align="center">
+
+# 桌面歌词浮层
+
+把当前播放的歌词固定在桌面上的 macOS 菜单栏小工具：可拖动、可锁定、点击穿透。
+
+简体中文 · [English](README.en.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+[![License: PolyForm NC](https://img.shields.io/badge/License-PolyForm%20NC-orange.svg)](LICENSE)
+![Platform](https://img.shields.io/badge/macOS%2013%2B-Apple%20Silicon-lightgrey)
+[![Latest release](https://img.shields.io/github/v/release/lidegejingHk/desktop-lyric-overlay?label=release&display_name=tag)](https://github.com/lidegejingHk/desktop-lyric-overlay/releases/latest)
+
+</div>
+
+---
+
+## 兼容性
+
+目前仅兼容网易云音乐 macOS 客户端；其他音乐客户端暂不支持。需要 Apple Silicon（arm64）与 macOS 13 及以上。
+
+## 安装
+
+1. 到 [Releases](https://github.com/lidegejingHk/desktop-lyric-overlay/releases/latest) 下载最新的 `DesktopLyricOverlay-*-macos-arm64.zip`，解压后把「桌面歌词浮层.app」拖进「应用程序」。也可以直接访问[下载页](https://desktop-lyric-overlay.pages.dev/)。
+2. 首次打开被系统拦下时，在「系统设置 → 隐私与安全性」选择“仍要打开”。
+3. 按提示在「系统设置 → 隐私与安全性 → 辅助功能」允许“桌面歌词浮层”，然后重启 App。
+
+校验：`shasum -a 256 DesktopLyricOverlay-*.zip`，结果应与[下载页](https://desktop-lyric-overlay.pages.dev/)显示的一致。
+
+## 更新与迁移
+
+- 菜单栏「检查更新…」即可安装新版本，辅助功能授权跨版本保留。
+- 0.5.x 及更早的旧名称版本不会自动升级：请卸载旧 App，安装本版本后重新授权一次。
+
+## 安全与免责
+
+- 只读客户端本地播放状态；不登录、不读取账号 Cookie，不注入客户端、不在播放器窗口盲点击，不绕过 VIP/DRM；歌词只在内存中缓存。
+- 本项目是独立第三方、源码可见的工具，与任何音乐平台官方均无关联；免费、非商业、无广告、无内购。
+- App 按现状提供，不提供任何明示或暗示的担保（详见 PolyForm Noncommercial 1.0.0）。
+- 源码供学习与参考；请勿用于绕过付费/DRM、批量抓取、侵犯版权或违反第三方服务条款的场景。使用本工具需遵守你所用音乐客户端的服务协议。
+
+## 开发
+
+Rust 只读解析 + Swift/AppKit 浮层。
+
+```bash
+cargo test && ./scripts/test-swift.sh
+./scripts/build-app.sh
+```
+
+## 许可
+
+[PolyForm Noncommercial 1.0.0](LICENSE)；商业使用需作者书面授权（以许可原文为准）。第三方声明见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
