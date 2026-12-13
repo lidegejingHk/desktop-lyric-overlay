@@ -63,7 +63,7 @@
 
 <table width="100%">
 <thead>
-<tr><th width="20%">维度</th><th>对比</th></tr>
+<tr><th width="20%">维度</th><th>对比<img width="420" height="1" alt="" src="assets/spacer.png"></th></tr>
 </thead>
 <tbody>
 <tr><td>架构</td><td><strong>本项目</strong>：Rust 引擎 + Swift/AppKit 宿主，双进程 JSON 行协议<br><strong>CloudLyrics</strong>：Swift 6 单进程，SwiftUI/AppKit</td></tr>

@@ -63,7 +63,7 @@ This project is not a fork of CloudLyrics and does not copy its source code; it 
 
 <table width="100%">
 <thead>
-<tr><th width="20%">Dimension</th><th>Comparison</th></tr>
+<tr><th width="20%">Dimension</th><th>Comparison<img width="420" height="1" alt="" src="assets/spacer.png"></th></tr>
 </thead>
 <tbody>
 <tr><td>Architecture</td><td><strong>This project</strong>: Rust engine + Swift/AppKit host, two processes over JSON lines<br><strong>CloudLyrics</strong>: Swift 6 single process, SwiftUI/AppKit</td></tr>

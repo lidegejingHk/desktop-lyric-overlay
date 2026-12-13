@@ -63,7 +63,7 @@
 
 <table width="100%">
 <thead>
-<tr><th width="20%">항목</th><th>비교</th></tr>
+<tr><th width="20%">항목</th><th>비교<img width="420" height="1" alt="" src="assets/spacer.png"></th></tr>
 </thead>
 <tbody>
 <tr><td>아키텍처</td><td><strong>이 프로젝트</strong>: Rust 엔진 + Swift/AppKit 호스트, JSON 라인으로 통신하는 2개 프로세스<br><strong>CloudLyrics</strong>: Swift 6 단일 프로세스, SwiftUI/AppKit</td></tr>

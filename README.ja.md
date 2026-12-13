@@ -63,7 +63,7 @@
 
 <table width="100%">
 <thead>
-<tr><th width="20%">項目</th><th>比較</th></tr>
+<tr><th width="20%">項目</th><th>比較<img width="420" height="1" alt="" src="assets/spacer.png"></th></tr>
 </thead>
 <tbody>
 <tr><td>アーキテクチャ</td><td><strong>本プロジェクト</strong>：Rust エンジン + Swift/AppKit ホスト、JSON 行で通信する 2 プロセス<br><strong>CloudLyrics</strong>：Swift 6 単一プロセス、SwiftUI/AppKit</td></tr>
