@@ -78,6 +78,10 @@
 
 参考项目：<https://github.com/hellomyonly55/CloudLyrics-for-macOS>；完整第三方声明见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 
+## 社区
+
+- 项目发布与交流：[LINUX DO](https://linux.do)。
+
 ## 开发
 
 Rust 只读本地文件、在内存中解析；Swift/AppKit 负责浮层。
