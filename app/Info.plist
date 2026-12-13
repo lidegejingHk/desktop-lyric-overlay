@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>com.local.desktop-lyric-overlay</string>
+    <key>CFBundleName</key><string>桌面歌词浮层</string>
+    <key>CFBundleDisplayName</key><string>桌面歌词浮层</string>
+    <key>CFBundleExecutable</key><string>DesktopLyricOverlay</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
+    <key>CFBundleShortVersionString</key><string>0.1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>LSUIElement</key><true/>
+    <key>SUFeedURL</key><string>https://desktop-lyric-overlay.pages.dev/appcast.xml</string>
+    <key>SUPublicEDKey</key><string>M9RjTiLL4sG+M4IrVlXmrqTTsJygTxw8OiJuZTauJ8Q=</string>
+    <key>SUEnableAutomaticChecks</key><true/>
+    <key>SUScheduledCheckInterval</key><integer>86400</integer>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSHumanReadableCopyright</key><string>Copyright © 2026 lidegejingHk</string>
+</dict>
+</plist>

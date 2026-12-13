@@ -1,0 +1,18 @@
+/.worktrees/
+/target/
+.DS_Store
+/dist/
+/dist-preview/
+/dist-backup/
+/vendor/
+/docs/
+/site/
+
+# local tooling and credentials must never be committed
+/.wrangler/
+*.pem
+*.p12
+*.key
+.env
+.env.*
+sparkle-private-*
