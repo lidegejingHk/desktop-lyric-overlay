@@ -61,7 +61,7 @@
 
 本项目不是 CloudLyrics 的 fork，也没有复制其源码；只参考了本地播放状态 `lastPlaying` 的格式和密钥。两者实现方式不同：
 
-| 维度&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 本项目 | CloudLyrics |
+| 维度&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 本项目 | CloudLyrics |
 | --- | --- | --- |
 | 架构 | Rust 引擎 + Swift/AppKit 宿主，双进程 JSON 行协议 | Swift 6 单进程，SwiftUI/AppKit |
 | 支持播放器 | 仅网易云 macOS | 网易云 + 酷狗 |

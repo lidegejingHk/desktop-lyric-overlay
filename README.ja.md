@@ -61,7 +61,7 @@
 
 本プロジェクトは CloudLyrics の fork ではなく、ソースコードもコピーしていません。参照しているのはローカル再生状態 `lastPlaying` の形式とキーのみです。実装は次のように異なります：
 
-| 項目&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 本プロジェクト | CloudLyrics |
+| 項目&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | 本プロジェクト | CloudLyrics |
 | --- | --- | --- |
 | アーキテクチャ | Rust エンジン + Swift/AppKit ホスト、JSON 行で通信する 2 プロセス | Swift 6 単一プロセス、SwiftUI/AppKit |
 | 対応プレイヤー | 网易云 macOS のみ | 网易云 + 酷狗 |
