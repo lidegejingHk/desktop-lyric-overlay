@@ -61,15 +61,20 @@
 
 本プロジェクトは CloudLyrics の fork ではなく、ソースコードもコピーしていません。参照しているのはローカル再生状態 `lastPlaying` の形式とキーのみです。実装は次のように異なります：
 
-| 項目&nbsp;&nbsp;&nbsp;&nbsp; | 比較（本プロジェクト vs CloudLyrics） |
-| --- | --- |
-| アーキテクチャ&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：Rust エンジン + Swift/AppKit ホスト、JSON 行で通信する 2 プロセス<br>**CloudLyrics**：Swift 6 単一プロセス、SwiftUI/AppKit |
-| 対応プレイヤー&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：网易云 macOS のみ<br>**CloudLyrics**：网易云 + 酷狗 |
-| ローカル読み取り&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：`.log` のみ。アクセシビリティの「コントロール」メニューで照合<br>**CloudLyrics**：`.log` + `.ldb`。`playingList` を読み、MediaRemote/CoreAudio も使用 |
-| 歌詞&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：网易云 API。直近 1 曲のみメモリにキャッシュ<br>**CloudLyrics**：网易云 + LRCLIB。酷狗のローカル KRC/LRC。ディスクキャッシュ |
-| UI&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：デスクトップ NSPanel オーバーレイ。ロック・クリック透過・すべての Space<br>**CloudLyrics**：メニューバーの歌詞ウィンドウ。1/2 行、翻訳 |
-| プラットフォーム&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：Apple Silicon、macOS 13+<br>**CloudLyrics**：Universal、macOS 14+ |
-| キー&nbsp;&nbsp;&nbsp;&nbsp; | **本プロジェクト**：実行時 config/env。未設定時はアクセシビリティのみ<br>**CloudLyrics**：ソース内の静的キー |
+<table width="100%">
+<thead>
+<tr><th width="20%">項目</th><th>比較</th></tr>
+</thead>
+<tbody>
+<tr><td>アーキテクチャ</td><td><strong>本プロジェクト</strong>：Rust エンジン + Swift/AppKit ホスト、JSON 行で通信する 2 プロセス<br><strong>CloudLyrics</strong>：Swift 6 単一プロセス、SwiftUI/AppKit</td></tr>
+<tr><td>対応プレイヤー</td><td><strong>本プロジェクト</strong>：网易云 macOS のみ<br><strong>CloudLyrics</strong>：网易云 + 酷狗</td></tr>
+<tr><td>ローカル読み取り</td><td><strong>本プロジェクト</strong>：<code>.log</code> のみ。アクセシビリティの「コントロール」メニューで照合<br><strong>CloudLyrics</strong>：<code>.log</code> + <code>.ldb</code>。<code>playingList</code> を読み、MediaRemote/CoreAudio も使用</td></tr>
+<tr><td>歌詞</td><td><strong>本プロジェクト</strong>：网易云 API。直近 1 曲のみメモリにキャッシュ<br><strong>CloudLyrics</strong>：网易云 + LRCLIB。酷狗のローカル KRC/LRC。ディスクキャッシュ</td></tr>
+<tr><td>UI</td><td><strong>本プロジェクト</strong>：デスクトップ NSPanel オーバーレイ。ロック・クリック透過・すべての Space<br><strong>CloudLyrics</strong>：メニューバーの歌詞ウィンドウ。1/2 行、翻訳</td></tr>
+<tr><td>プラットフォーム</td><td><strong>本プロジェクト</strong>：Apple Silicon、macOS 13+<br><strong>CloudLyrics</strong>：Universal、macOS 14+</td></tr>
+<tr><td>キー</td><td><strong>本プロジェクト</strong>：実行時 config/env。未設定時はアクセシビリティのみ<br><strong>CloudLyrics</strong>：ソース内の静的キー</td></tr>
+</tbody>
+</table>
 
 参考プロジェクト：<https://github.com/hellomyonly55/CloudLyrics-for-macOS>。第三者表記の全文：[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 

@@ -61,15 +61,20 @@
 
 이 프로젝트는 CloudLyrics의 fork가 아니며 소스 코드를 복사하지 않았습니다. 참고한 것은 로컬 재생 상태 `lastPlaying`의 형식과 키뿐입니다. 구현 방식은 다음과 같이 다릅니다:
 
-| 항목&nbsp;&nbsp;&nbsp;&nbsp; | 비교(이 프로젝트 vs CloudLyrics) |
-| --- | --- |
-| 아키텍처&nbsp;&nbsp;&nbsp;&nbsp; | **이 프로젝트**: Rust 엔진 + Swift/AppKit 호스트, JSON 라인으로 통신하는 2개 프로세스<br>**CloudLyrics**: Swift 6 단일 프로세스, SwiftUI/AppKit |
-| 지원 플레이어&nbsp;&nbsp;&nbsp;&nbsp; | **이 프로젝트**: 网易云 macOS만<br>**CloudLyrics**: 网易云 + 酷狗 |
-| 로컬 읽기&nbsp;&nbsp;&nbsp;&nbsp; | **이 프로젝트**: `.log`만 읽고 손쉬운 사용 '제어' 메뉴로 교차 확인<br>**CloudLyrics**: `.log` + `.ldb`, `playingList` 읽기, MediaRemote/CoreAudio 사용 |
-| 가사&nbsp;&nbsp;&nbsp;&nbsp; | **이 프로젝트**: 网易云 API, 마지막 1곡만 메모리 캐시<br>**CloudLyrics**: 网易云 + LRCLIB, 酷狗 로컬 KRC/LRC, 디스크 캐시 |
-| UI&nbsp;&nbsp;&nbsp;&nbsp; | **이 프로젝트**: 데스크톱 NSPanel 오버레이: 잠금, 클릭 통과, 모든 Space<br>**CloudLyrics**: 메뉴 막대 가사 창: 1/2줄, 번역 |
-| 플랫폼&nbsp;&nbsp;&nbsp;&nbsp; | **이 프로젝트**: Apple Silicon, macOS 13+<br>**CloudLyrics**: Universal, macOS 14+ |
-| 키&nbsp;&nbsp;&nbsp;&nbsp; | **이 프로젝트**: 실행 시 config/env, 없으면 손쉬운 사용만<br>**CloudLyrics**: 소스의 정적 키 |
+<table width="100%">
+<thead>
+<tr><th width="20%">항목</th><th>비교</th></tr>
+</thead>
+<tbody>
+<tr><td>아키텍처</td><td><strong>이 프로젝트</strong>: Rust 엔진 + Swift/AppKit 호스트, JSON 라인으로 통신하는 2개 프로세스<br><strong>CloudLyrics</strong>: Swift 6 단일 프로세스, SwiftUI/AppKit</td></tr>
+<tr><td>지원 플레이어</td><td><strong>이 프로젝트</strong>: 网易云 macOS만<br><strong>CloudLyrics</strong>: 网易云 + 酷狗</td></tr>
+<tr><td>로컬 읽기</td><td><strong>이 프로젝트</strong>: <code>.log</code>만 읽고 손쉬운 사용 '제어' 메뉴로 교차 확인<br><strong>CloudLyrics</strong>: <code>.log</code> + <code>.ldb</code>, <code>playingList</code> 읽기, MediaRemote/CoreAudio 사용</td></tr>
+<tr><td>가사</td><td><strong>이 프로젝트</strong>: 网易云 API, 마지막 1곡만 메모리 캐시<br><strong>CloudLyrics</strong>: 网易云 + LRCLIB, 酷狗 로컬 KRC/LRC, 디스크 캐시</td></tr>
+<tr><td>UI</td><td><strong>이 프로젝트</strong>: 데스크톱 NSPanel 오버레이: 잠금, 클릭 통과, 모든 Space<br><strong>CloudLyrics</strong>: 메뉴 막대 가사 창: 1/2줄, 번역</td></tr>
+<tr><td>플랫폼</td><td><strong>이 프로젝트</strong>: Apple Silicon, macOS 13+<br><strong>CloudLyrics</strong>: Universal, macOS 14+</td></tr>
+<tr><td>키</td><td><strong>이 프로젝트</strong>: 실행 시 config/env, 없으면 손쉬운 사용만<br><strong>CloudLyrics</strong>: 소스의 정적 키</td></tr>
+</tbody>
+</table>
 
 참고 프로젝트: <https://github.com/hellomyonly55/CloudLyrics-for-macOS>; 전체 제3자 고지: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 

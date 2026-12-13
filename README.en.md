@@ -61,15 +61,20 @@ Alternatively, set `DESKTOP_LYRIC_OVERLAY_KEY` (32 hex characters). Restart the 
 
 This project is not a fork of CloudLyrics and does not copy its source code; it only references the local `lastPlaying` playback-state format and key. The implementations differ:
 
-| Dimension&nbsp;&nbsp;&nbsp;&nbsp; | Comparison (this project vs CloudLyrics) |
-| --- | --- |
-| Architecture&nbsp;&nbsp;&nbsp;&nbsp; | **This project**: Rust engine + Swift/AppKit host, two processes over JSON lines<br>**CloudLyrics**: Swift 6 single process, SwiftUI/AppKit |
-| Players&nbsp;&nbsp;&nbsp;&nbsp; | **This project**: NetEase macOS only<br>**CloudLyrics**: NetEase + KuGou |
-| Local reading&nbsp;&nbsp;&nbsp;&nbsp; | **This project**: `.log` only; cross-checks the Accessibility Controls menu<br>**CloudLyrics**: `.log` + `.ldb`; reads `playingList`; MediaRemote/CoreAudio |
-| Lyrics&nbsp;&nbsp;&nbsp;&nbsp; | **This project**: NetEase API; only the last track cached in memory<br>**CloudLyrics**: NetEase + LRCLIB; local KuGou KRC/LRC; disk cache |
-| UI&nbsp;&nbsp;&nbsp;&nbsp; | **This project**: Desktop NSPanel overlay: lock, click-through, all Spaces<br>**CloudLyrics**: Menu-bar lyrics window: single/double line, translation |
-| Platform&nbsp;&nbsp;&nbsp;&nbsp; | **This project**: Apple Silicon, macOS 13+<br>**CloudLyrics**: Universal, macOS 14+ |
-| Key&nbsp;&nbsp;&nbsp;&nbsp; | **This project**: Runtime config/env; Accessibility-only fallback<br>**CloudLyrics**: Static key in source |
+<table width="100%">
+<thead>
+<tr><th width="20%">Dimension</th><th>Comparison</th></tr>
+</thead>
+<tbody>
+<tr><td>Architecture</td><td><strong>This project</strong>: Rust engine + Swift/AppKit host, two processes over JSON lines<br><strong>CloudLyrics</strong>: Swift 6 single process, SwiftUI/AppKit</td></tr>
+<tr><td>Players</td><td><strong>This project</strong>: NetEase macOS only<br><strong>CloudLyrics</strong>: NetEase + KuGou</td></tr>
+<tr><td>Local reading</td><td><strong>This project</strong>: <code>.log</code> only; cross-checks the Accessibility Controls menu<br><strong>CloudLyrics</strong>: <code>.log</code> + <code>.ldb</code>; reads <code>playingList</code>; MediaRemote/CoreAudio</td></tr>
+<tr><td>Lyrics</td><td><strong>This project</strong>: NetEase API; only the last track cached in memory<br><strong>CloudLyrics</strong>: NetEase + LRCLIB; local KuGou KRC/LRC; disk cache</td></tr>
+<tr><td>UI</td><td><strong>This project</strong>: Desktop NSPanel overlay: lock, click-through, all Spaces<br><strong>CloudLyrics</strong>: Menu-bar lyrics window: single/double line, translation</td></tr>
+<tr><td>Platform</td><td><strong>This project</strong>: Apple Silicon, macOS 13+<br><strong>CloudLyrics</strong>: Universal, macOS 14+</td></tr>
+<tr><td>Key</td><td><strong>This project</strong>: Runtime config/env; Accessibility-only fallback<br><strong>CloudLyrics</strong>: Static key in source</td></tr>
+</tbody>
+</table>
 
 Reference project: <https://github.com/hellomyonly55/CloudLyrics-for-macOS>; full third-party notices: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
